@@ -1,4 +1,4 @@
-const CACHE = "buddha-jeongsa-meditation-v1";
+const CACHE = "buddha-jeongsa-meditation-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
