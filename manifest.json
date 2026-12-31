@@ -1,0 +1,26 @@
+{
+  "name": "김포 붓다정사 · 지월스님 명상",
+  "short_name": "붓다정사 명상",
+  "description": "연꽃 호흡 타이머, 오늘의 사띠 한 줄, 마음 연등을 담은 무료 명상 웹앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EA",
+  "theme_color": "#3F5F52",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

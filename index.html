@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F3EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A1D" media="(prefers-color-scheme: dark)">
+<title>김포 붓다정사 · 지월스님 명상</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="붓다정사 명상">
+<meta name="description" content="김포 붓다정사 지월스님 명상 — 호흡 타이머, 오늘의 사띠 한 줄, 마음 연등 (무료·설치 없이 바로 사용)">
+<meta property="og:title" content="김포 붓다정사 · 지월스님 명상">
+<meta property="og:description" content="링크 하나로 바로 여는 무료 명상 웹앱 · 홈 화면에 추가해 앱처럼 쓰세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon-512.png">
+
+<style>
+/*
+  이 화면이 될 수 있는 것 셋:
+  1) 아침 한지 방석 위의 목탁과 쇠북 — 따뜻한 한지 바닥에 놋쇠 종 하나 (한지 아이보리·놋빛)
+  2) 연못가 연꽃 정자 — 흔들리는 수면에 피고 지는 연꽃 한 송이 (연잎 옥색·먹빛)
+  3) 저녁 연못에 띄우는 연등 — 달빛 아래 연꽃 연등이 천천히 떠오르는 밤 연못 (밤 하늘 청먹·달빛 금색·연등 주황)
+  고른 것: 2번과 3번을 한 몸으로 — ‘숨 고르기’는 연못 위에서 피고 지는 연꽃 한 송이이고, ‘마음 연등’은 그 연못의 밤이다.
+  바탕색: 라이트는 따뜻한 한지(#F7F3EA)에 먹(#262421)·옥색(#3F5F52)·황금(#B58C42), 다크는 고요한 산사 연못 밤(#141A1D)에 크림(#EFEAE0)·달빛 금(#D9B66C)·연등 주황(#E2934B).
+  배치: 화면 한가운데 원형 호흡 연못이 놓이고, 그 안의 연꽃이 숨에 맞춰 피고 진다. 카드는 한지 쪽지 한 장이 3D로 뒤집히고, 연등은 연못 그림 위에 직접 떠오른다.
+*/
+:root{
+  color-scheme: light;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --serif: "Hahmlet", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --bg: #F7F3EA;
+  --bg-2: #EFE7D6;
+  --glow: rgba(181,140,66,.13);
+  --ink: #262421;
+  --muted: #5C564B;
+  --faint: #6B6455;
+  --jade: #3F5F52;
+  --jade-2: #4A6B5D;
+  --jade-btn: #3F5F52;
+  --jade-btn-ink: #F7F3EA;
+  --gold: #B58C42;
+  --gold-ink: #7E5D22;
+  --line: rgba(38,36,33,.14);
+  --line-strong: rgba(38,36,33,.22);
+  --card: #FBF8EF;
+  --card-line: rgba(181,140,66,.38);
+  --chip-bg: rgba(251,248,239,.72);
+  --btn-ghost-bg: rgba(251,248,239,.6);
+  --disc: #F7F3EA;
+  --shadow: 0 20px 40px -22px rgba(70,54,20,.4), 0 3px 10px rgba(70,54,20,.08);
+  --bar-bg: rgba(247,243,234,.92);
+  --tab-on-bg: rgba(63,95,82,.13);
+  --tab-on: #2E4D41;
+  --lotus-a: #7AA392;
+  --lotus-b: #3F5F52;
+  --lotus-in-a: #D9BC7C;
+  --lotus-in-b: #A9823A;
+  --lotus-glow: rgba(181,140,66,.28);
+  --pond-c: rgba(74,107,93,.2);
+  --pond-e: rgba(74,107,93,0);
+  --ring-track: rgba(38,36,33,.11);
+  --ring-phase: #4A6B5D;
+  --ring-session: #B58C42;
+  --cover-1: #35574C;
+  --cover-2: #1F362F;
+  --cover-ink: #F3E8CC;
+  --cover-ink-2: #CFC2A4;
+  --cover-line: rgba(217,182,108,.55);
+  --badge-j-bg: rgba(181,140,66,.16);
+  --badge-j-ink: #6F521D;
+  --badge-s-bg: rgba(63,95,82,.13);
+  --badge-s-ink: #2F4E42;
+  --danger: #9E3F2A;
+  --overlay: rgba(24,22,18,.5);
+  --sky1: #F4E8CF;
+  --sky2: #E7D7B6;
+  --moon: #F1DCA4;
+  --hill: #648577;
+  --hill-2: #47675B;
+  --water1: #7FA195;
+  --water2: #45685C;
+  --star: rgba(255,255,255,.8);
+  --refl: rgba(255,255,255,.2);
+  --scene-shadow: 0 18px 32px -20px rgba(50,60,50,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg: #141A1D;
+    --bg-2: #1A2327;
+    --glow: rgba(217,182,108,.07);
+    --ink: #EFEAE0;
+    --muted: #AEB8B2;
+    --faint: #8E9A94;
+    --jade: #9AC4AF;
+    --jade-2: #7FAE97;
+    --jade-btn: #9AC4AF;
+    --jade-btn-ink: #10201A;
+    --gold: #D9B66C;
+    --gold-ink: #E2C27C;
+    --line: rgba(239,234,224,.13);
+    --line-strong: rgba(239,234,224,.22);
+    --card: #1B2428;
+    --card-line: rgba(217,182,108,.32);
+    --chip-bg: rgba(27,36,40,.72);
+    --btn-ghost-bg: rgba(27,36,40,.5);
+    --disc: #141A1D;
+    --shadow: 0 24px 44px -22px rgba(0,0,0,.8), 0 3px 10px rgba(0,0,0,.35);
+    --bar-bg: rgba(16,22,25,.9);
+    --tab-on-bg: rgba(154,196,175,.14);
+    --tab-on: #BFE0D0;
+    --lotus-a: #76AD9F;
+    --lotus-b: #274741;
+    --lotus-in-a: #E7C88A;
+    --lotus-in-b: #8F7745;
+    --lotus-glow: rgba(217,182,108,.22);
+    --pond-c: rgba(110,160,145,.18);
+    --pond-e: rgba(110,160,145,0);
+    --ring-track: rgba(239,234,224,.1);
+    --ring-phase: #8FBEAA;
+    --ring-session: #D9B66C;
+    --cover-1: #2A4048;
+    --cover-2: #10191D;
+    --cover-ink: #F0E3C5;
+    --cover-ink-2: #C8BCA0;
+    --cover-line: rgba(217,182,108,.5);
+    --badge-j-bg: rgba(217,182,108,.16);
+    --badge-j-ink: #E7CB8E;
+    --badge-s-bg: rgba(154,196,175,.14);
+    --badge-s-ink: #B9DBCB;
+    --danger: #E58C74;
+    --overlay: rgba(0,0,0,.62);
+    --sky1: #16242C;
+    --sky2: #0E1519;
+    --moon: #E8CE93;
+    --hill: #14242A;
+    --hill-2: #0C1418;
+    --water1: #1E3238;
+    --water2: #0B1316;
+    --star: rgba(239,234,224,.85);
+    --refl: rgba(255,255,255,.06);
+    --scene-shadow: 0 22px 40px -22px rgba(0,0,0,.8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.modal-open{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(62% 42% at 50% 0%, var(--glow), transparent 70%),
+  radial-gradient(34% 30% at 100% 100%, var(--glow), transparent 72%)}
+button{font-family:inherit;color:inherit}
+p,h1,h2,h3,ul,blockquote{margin:0}
+ul{padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px;border-radius:10px}
+
+.app{position:relative;z-index:1;max-width:1060px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+
+/* ── header ── */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 auto;color:var(--jade)}
+.brand-text{min-width:0}
+.brand-text h1{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.brand-text p{font-size:13px;line-height:1.3;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.info-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.info-btn svg{width:18px;height:18px;color:var(--jade)}
+.info-btn:active{transform:translateY(1px)}
+
+/* ── main ── */
+main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom))}
+.panel{animation:panelIn .35s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{text-align:center;margin:8px auto 12px;max-width:620px}
+.panel-head h2{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:-.01em}
+.panel-head .lead{font-size:16px;color:var(--muted);margin-top:4px}
+
+/* ── chips / buttons ── */
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .1s}
+.chip:active:not(:disabled){transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--jade-btn);color:var(--jade-btn-ink);border-color:transparent}
+.chip:disabled{opacity:.45;cursor:default}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:18px;border:1px solid var(--line);background:var(--btn-ghost-bg);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer;transition:transform .1s,opacity .18s,background .18s;white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:default}
+.btn.primary{background:var(--jade-btn);color:var(--jade-btn-ink);border-color:transparent;box-shadow:0 10px 22px -12px rgba(40,70,58,.65)}
+.btn.wide{width:100%}
+.btn.danger{background:var(--danger);color:#FFF7F1;border-color:transparent}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+
+/* ── tab 1 : breath ── */
+.breath-layout{display:flex;flex-direction:column;gap:14px;max-width:940px;margin:0 auto}
+.breath-visual{display:flex;flex-direction:column;align-items:center}
+.breath-visual svg{width:min(72vw,330px);height:auto;display:block;overflow:visible}
+.phase-label{font-family:var(--serif);font-weight:700;font-size:clamp(24px,6.6vw,30px);line-height:1.3;text-align:center;letter-spacing:-.01em;margin-top:4px;min-height:1.3em}
+.phase-count{font-size:15px;color:var(--muted);text-align:center;margin-top:2px;min-height:1.5em;font-variant-numeric:tabular-nums}
+.ring-track{fill:none;stroke:var(--ring-track);stroke-width:6}
+.ring-track.thin{stroke-width:3}
+#ringSession{fill:none;stroke:var(--ring-session);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--lotus-glow))}
+#ringPhase{fill:none;stroke:var(--ring-phase);stroke-width:3.5;stroke-linecap:round}
+.st-pa{stop-color:var(--lotus-a)}
+.st-pb{stop-color:var(--lotus-b)}
+.st-pia{stop-color:var(--lotus-in-a)}
+.st-pib{stop-color:var(--lotus-in-b)}
+.st-pond-c{stop-color:var(--pond-c)}
+.st-pond-e{stop-color:var(--pond-e)}
+.disc{fill:var(--disc);stroke:var(--card-line);stroke-width:1.2}
+#centerTime{font-family:var(--serif);font-size:15px;font-weight:600;fill:var(--ink);letter-spacing:.02em}
+#lotusScale{transform-origin:0 0;filter:drop-shadow(0 0 14px var(--lotus-glow))}
+#lotusScale.idle{animation:lotusIdle 7s ease-in-out infinite}
+@keyframes lotusIdle{0%,100%{transform:scale(.9)}50%{transform:scale(1)}}
+.breath-actions{display:flex;flex-direction:column;gap:0}
+.action-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.action-row .btn{flex:1 1 auto;min-width:104px;max-width:190px}
+.closing{margin-top:12px}
+.closing-line{font-family:var(--serif);font-size:18px;line-height:1.6;color:var(--jade);text-align:center;animation:fadeUp .9s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.breath-settings{display:flex;flex-direction:column;gap:12px}
+.field-label{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 6px 2px;letter-spacing:.01em}
+.switch-list{display:flex;flex-direction:column;gap:2px;margin-top:4px;border-top:1px solid var(--line);padding-top:8px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;cursor:pointer}
+.switch-row .sw-text{font-size:15px;font-weight:600;color:var(--ink)}
+.switch-row .sw-text small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
+.switch{background:transparent;border:0;padding:6px;min-width:58px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.switch .track{display:block;width:50px;height:30px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .2s}
+.switch .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.switch[aria-checked="true"] .track{background:var(--jade-btn)}
+.switch[aria-checked="true"] .knob{transform:translateX(20px);background:var(--jade-btn-ink)}
+.switch:disabled{opacity:.4;cursor:default}
+.stats{display:flex;justify-content:center;align-items:baseline;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.stats .stat b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-right:4px}
+.stats .sep{color:var(--faint)}
+.stats-empty{text-align:center;font-size:14px;color:var(--faint);padding-top:10px;border-top:1px solid var(--line)}
+
+/* ── tab 2 : satti card ── */
+.satti-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.deck-filter{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.deck-filter .chip{font-size:14px;padding:0 13px}
+.card-stage{display:flex;justify-content:center;padding:4px 0 2px}
+.card3d{position:relative;width:min(100%,420px);height:420px;perspective:1400px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:height .32s ease}
+.card3d:active .card-inner{transition-duration:.2s}
+.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .66s cubic-bezier(.3,.85,.25,1);transform:rotateY(0deg)}
+.card3d.revealed .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden}
+.face-cover{background:linear-gradient(155deg,var(--cover-1),var(--cover-2));color:var(--cover-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid var(--cover-line);box-shadow:var(--shadow);padding:24px}
+.face-cover::before{content:"";position:absolute;inset:10px;border-radius:18px;border:1px solid var(--cover-line);pointer-events:none;opacity:.7}
+.cover-lotus{width:104px;height:104px;color:#D9B66C;opacity:.95}
+.cover-title{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.1em;color:var(--cover-ink)}
+.cover-sub{font-size:14px;color:var(--cover-ink-2);letter-spacing:.02em}
+.face-content{transform:rotateY(180deg);background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);display:flex;flex-direction:column;padding:24px 24px 20px;gap:10px;overflow-y:auto;scrollbar-width:none}
+.face-content::-webkit-scrollbar{display:none}
+.card-top{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;min-height:28px;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.badge.jiwol{background:var(--badge-j-bg);color:var(--badge-j-ink);border:1px solid var(--card-line)}
+.badge.satti{background:var(--badge-s-bg);color:var(--badge-s-ink);border:1px solid transparent}
+.card-topic{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--gold-ink);letter-spacing:.01em}
+.card-text{font-family:var(--serif);font-weight:500;font-size:clamp(17px,4.6vw,20px);line-height:1.74;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.face-content.is-quote .card-text::before{content:"“";color:var(--gold);font-size:1.5em;line-height:0;vertical-align:-.12em;margin-right:2px}
+.face-content.is-quote .card-text::after{content:"”";color:var(--gold);font-size:1.5em;line-height:0;vertical-align:-.34em;margin-left:2px}
+.card-sub{font-size:14.5px;line-height:1.62;color:var(--muted);word-break:keep-all}
+.card-source{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5;color:var(--faint);font-weight:600;letter-spacing:.01em}
+.card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.card-actions .btn{min-width:132px}
+#btnBookmark.on{background:var(--badge-j-bg);border-color:var(--card-line);color:var(--gold-ink)}
+#btnBookmark .bm-icon{width:19px;height:19px}
+#btnBookmark[aria-pressed="true"] .bm-icon path{fill:currentColor}
+.deck-note{text-align:center;font-size:13.5px;color:var(--faint);line-height:1.55}
+.saved-zone{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:4px}
+.saved-list{width:100%;display:flex;flex-direction:column;gap:10px}
+.saved-item{background:var(--card);border:1px solid var(--card-line);border-radius:20px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;animation:fadeUp .4s ease both}
+.saved-item .saved-text{font-family:var(--serif);font-size:16.5px;line-height:1.68;font-weight:500;word-break:keep-all}
+.saved-item .saved-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.saved-item .saved-src{font-size:12.5px;color:var(--faint);font-weight:600}
+.saved-item .mini-btn{min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.saved-empty{text-align:center;color:var(--faint);font-size:15px;padding:12px 0}
+
+/* ── tab 3 : lantern ── */
+.lantern-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.pond-wrap{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--scene-shadow)}
+#pondScene{display:block;width:100%;height:auto;aspect-ratio:400/250}
+.sky-a{stop-color:var(--sky1)}
+.sky-b{stop-color:var(--sky2)}
+.water-a{stop-color:var(--water1)}
+.water-b{stop-color:var(--water2)}
+.mh-a{stop-color:var(--moon);stop-opacity:.5}
+.mh-b{stop-color:var(--moon);stop-opacity:0}
+.moon{fill:var(--moon)}
+.hills{fill:var(--hill)}
+.hills.front{fill:var(--hill-2)}
+.star{fill:var(--star);animation:twinkle 4.6s ease-in-out infinite}
+.ripple{stroke:var(--refl);stroke-width:1;fill:none}
+.pond-caption{text-align:center;font-size:14px;color:var(--muted);margin-top:2px}
+.lantern .l-glow{animation:glowPulse 4s ease-in-out infinite}
+.lantern .lp{fill:var(--lc)}
+.lantern .lp.side{fill:var(--lc2)}
+.lantern .l-rim{fill:var(--lc2)}
+.lantern .l-flame{fill:#FFC772}
+.lantern .l-flame-core{fill:#FFF0C8}
+.lantern .l-refl{fill:var(--lc);opacity:.26}
+.l-rise{animation:lanternRise 2.4s cubic-bezier(.2,.7,.2,1) both}
+.l-bob{animation:lanternBob 5.6s ease-in-out infinite}
+.lantern.leaving{animation:lanternLeave .55s ease forwards}
+@keyframes lanternRise{0%{opacity:0;transform:translateY(42px) scale(.6)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lanternBob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
+@keyframes lanternLeave{to{opacity:0;transform:translateY(-16px) scale(.7)}}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:.9}}
+.lantern-form{display:flex;flex-direction:column;gap:10px}
+.row-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.row-label{font-size:14px;font-weight:700;color:var(--muted);margin-right:2px}
+.color-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);font-size:14.5px;font-weight:600;cursor:pointer}
+.color-chip .dot{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.color-chip[aria-pressed="true"]{border-color:var(--jade);box-shadow:inset 0 0 0 1.5px var(--jade);color:var(--jade)}
+.lantern-input-row{display:flex;gap:10px;flex-wrap:wrap}
+#lanternText{flex:1 1 220px;min-width:0;min-height:52px;padding:0 18px;border-radius:18px;border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);font:500 17px/1.4 var(--sans);outline:none;transition:border-color .18s,box-shadow .18s}
+#lanternText::placeholder{color:var(--faint);opacity:.85}
+#lanternText:focus{border-color:var(--jade);box-shadow:0 0 0 3px rgba(74,107,93,.16)}
+#lanternText.invalid{border-color:var(--danger)}
+.lantern-input-row .btn{flex:0 1 auto;min-width:140px}
+.form-hint{font-size:13.5px;color:var(--faint);text-align:center;min-height:1.4em}
+.form-hint.error{color:var(--danger);font-weight:600}
+.record-zone{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.section-title{font-family:var(--serif);font-size:19px;font-weight:700;display:flex;align-items:baseline;gap:8px}
+.section-title .count{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--muted)}
+.lantern-list{display:flex;flex-direction:column;gap:8px}
+.lantern-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--card-line);border-radius:18px;padding:8px 8px 8px 16px;animation:fadeUp .4s ease both}
+.lantern-item .l-dot{flex:0 0 auto;width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.04), inset 0 0 0 1px rgba(0,0,0,.12)}
+.lantern-item .l-body{flex:1;min-width:0;padding:6px 0}
+.lantern-item .l-text{font-family:var(--serif);font-size:16.5px;font-weight:500;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.lantern-item .l-meta{font-size:13px;color:var(--faint);font-weight:600;margin-top:2px}
+.lantern-item .l-del{flex:0 0 auto;min-height:44px;min-width:56px;padding:0 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+.lantern-item .l-del:active{background:var(--line)}
+.lantern-empty{font-size:15px;color:var(--faint);text-align:center;padding:14px 0 4px}
+.privacy-note{font-size:13px;color:var(--faint);text-align:center;line-height:1.55;padding:0 8px}
+
+/* ── tabbar ── */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabbar-inner{display:flex;gap:4px;max-width:520px;margin:0 auto}
+.tab{flex:1;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:16px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;line-height:1.2;padding:5px 2px;cursor:pointer;transition:background .18s,color .18s}
+.tab svg{width:25px;height:25px}
+.tab[aria-selected="true"]{color:var(--tab-on);background:var(--tab-on-bg)}
+.tab:active{transform:scale(.98)}
+
+/* ── overlay dialogs ── */
+.overlay{position:fixed;inset:0;z-index:80;background:var(--overlay);display:flex;align-items:flex-end;justify-content:center}
+.dialog{background:var(--card);color:var(--ink);width:100%;max-width:560px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 50px rgba(0,0,0,.32);animation:sheetUp .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#confirmSheet{border-radius:26px 26px 0 0}
+#confirmSheet h2{font-family:var(--serif);font-size:21px;font-weight:700}
+#sheetMsg{margin-top:8px;font-size:16px;line-height:1.65;color:var(--muted);white-space:pre-line;word-break:keep-all}
+.sheet-actions{display:flex;gap:10px;margin-top:18px}
+.sheet-actions .btn{flex:1}
+.info-modal{border-radius:26px 26px 0 0;max-height:88vh;display:flex;flex-direction:column}
+.info-modal h2{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:6px}
+.info-body{overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}
+.info-body h3{font-size:15px;font-weight:700;color:var(--jade);margin-bottom:4px}
+.info-body p,.info-body li{font-size:15px;line-height:1.65;color:var(--ink);word-break:keep-all}
+.info-body ul{display:flex;flex-direction:column;gap:4px}
+.info-body ul li{padding-left:14px;position:relative}
+.info-body ul li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.info-body section{background:var(--bg);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+@media (min-width:640px){
+  .overlay{align-items:center;padding:24px}
+  .dialog{border-radius:26px;max-height:84vh}
+  .info-modal{overflow:hidden}
+}
+
+/* ── wide layout ── */
+@media (min-width:900px){
+  main{padding:16px 28px 120px}
+  .breath-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 44px;align-items:center;min-height:calc(100vh - 240px)}
+  .breath-visual{grid-column:1;grid-row:1 / span 3;align-self:center}
+  .breath-visual svg{width:min(100%,440px)}
+  .breath-actions{grid-column:2;grid-row:1;align-self:end}
+  .breath-settings{grid-column:2;grid-row:2;align-self:center}
+  .breath-foot{grid-column:2;grid-row:3;align-self:start}
+  .action-row{justify-content:flex-start}
+  .breath-settings .chip-row{justify-content:flex-start}
+  .field-label{text-align:left}
+  .card3d{height:440px}
+  .phase-label{text-align:center}
+}
+@media (min-width:900px){
+  .tabbar-inner{max-width:420px}
+}
+@media (max-width:380px){
+  .action-row{gap:8px}
+  .action-row .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:16px}
+  .phase-label{font-size:23px}
+}
+@media (prefers-reduced-motion: reduce){
+  .l-bob,.star,.l-glow,#lotusScale.idle,.closing-line,.saved-item,.lantern-item,.panel,.dialog{animation:none !important}
+  .l-rise{animation:none !important}
+  .card-inner{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".45"/>
+        <path d="M20 28c-4.2-2.6-5.8-7.4-2-12.2 0 0 .9 1.3 2 2.4 1.1-1.1 2-2.4 2-2.4 3.8 4.8 2.2 9.6-2 12.2Z" fill="currentColor" opacity=".9"/>
+        <path d="M20 28c-3.8-.5-7.4-3.2-7.9-7.4 3 .4 5.8 2.3 7.9 7.4Zm0 0c3.8-.5 7.4-3.2 7.9-7.4-3 .4-5.8 2.3-7.9 7.4Z" fill="currentColor" opacity=".55"/>
+      </svg>
+      <div class="brand-text">
+        <h1>지월스님 명상</h1>
+        <p>김포 붓다정사</p>
+      </div>
+    </div>
+    <button class="info-btn" id="infoBtn" type="button" aria-label="안내와 개인정보처리방침 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.2"/></svg>
+      <span>안내</span>
+    </button>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══ TAB 1 : 숨 고르기 ═══ -->
+    <section class="panel" id="panel-breath" role="tabpanel" aria-labelledby="tab-breath">
+      <div class="breath-layout">
+
+        <div class="breath-visual">
+          <svg id="breathSvg" viewBox="0 0 320 320" role="img" aria-label="숨에 맞춰 피고 지는 연꽃과 남은 시간 원">
+            <defs>
+              <linearGradient id="petalGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="st-pa"/><stop offset="1" class="st-pb"/>
+              </linearGradient>
+              <linearGradient id="petalInGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="st-pia"/><stop offset="1" class="st-pib"/>
+              </linearGradient>
+              <radialGradient id="pondGrad">
+                <stop offset="0" class="st-pond-c"/><stop offset="1" class="st-pond-e"/>
+              </radialGradient>
+              <path id="petalShape" d="M0 -30 C-25 -52 -25 -92 0 -116 C25 -92 25 -52 0 -30 Z"/>
+            </defs>
+            <circle cx="160" cy="160" r="150" class="ring-track"/>
+            <circle id="ringSession" cx="160" cy="160" r="150" transform="rotate(-90 160 160)"/>
+            <circle cx="160" cy="160" r="134" class="ring-track thin"/>
+            <circle id="ringPhase" cx="160" cy="160" r="134" transform="rotate(-90 160 160)"/>
+            <g transform="translate(160 160)">
+              <circle r="122" fill="url(#pondGrad)"/>
+              <g id="lotusScale" class="idle">
+                <g>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(0)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(45)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(90)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(135)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(180)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(225)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(270)"/>
+                  <use href="#petalShape" fill="url(#petalGrad)" transform="rotate(315)"/>
+                </g>
+                <g opacity=".95">
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(22.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(67.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(112.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(157.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(202.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(247.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(292.5) scale(.68)"/>
+                  <use href="#petalShape" fill="url(#petalInGrad)" transform="rotate(337.5) scale(.68)"/>
+                </g>
+              </g>
+              <circle r="41" class="disc"/>
+              <text id="centerTime" x="0" y="5.5" text-anchor="middle">03:00</text>
+            </g>
+          </svg>
+          <p class="phase-label" id="phaseLabel">숨을 고르세요</p>
+          <p class="phase-count" id="phaseCount">4초 들이마시고 · 4초 머물고 · 4초 내쉬어요</p>
+        </div>
+
+        <div class="breath-actions">
+          <div class="action-row">
+            <button class="btn primary" id="btnStart" type="button">시작</button>
+            <button class="btn" id="btnPause" type="button" disabled>일시정지</button>
+            <button class="btn" id="btnReset" type="button" disabled>처음부터</button>
+          </div>
+          <div class="closing" id="closing" hidden>
+            <p class="closing-line" id="closingLine"></p>
+          </div>
+        </div>
+
+        <div class="breath-settings">
+          <div class="field">
+            <p class="field-label" id="lblRhythm">호흡 리듬</p>
+            <div class="chip-row" role="group" aria-labelledby="lblRhythm" id="rhythmRow">
+              <button type="button" class="chip" data-rhythm="444" aria-pressed="true">4-4-4 고른 호흡</button>
+              <button type="button" class="chip" data-rhythm="46" aria-pressed="false">4-6 이완 호흡</button>
+              <button type="button" class="chip" data-rhythm="free" aria-pressed="false">자유 고요</button>
+            </div>
+          </div>
+          <div class="field">
+            <p class="field-label" id="lblTime">명상 시간</p>
+            <div class="chip-row" role="group" aria-labelledby="lblTime" id="timeRow">
+              <button type="button" class="chip" data-min="1" aria-pressed="false">1분</button>
+              <button type="button" class="chip" data-min="3" aria-pressed="true">3분</button>
+              <button type="button" class="chip" data-min="5" aria-pressed="false">5분</button>
+              <button type="button" class="chip" data-min="10" aria-pressed="false">10분</button>
+            </div>
+          </div>
+          <div class="switch-list">
+            <div class="switch-row" data-switch="bellSwitch">
+              <span class="sw-text" id="lblBell">종소리 <small>시작·끝 싱잉볼</small></span>
+              <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="lblBell" id="bellSwitch"><span class="track"><span class="knob"></span></span></button>
+            </div>
+            <div class="switch-row" data-switch="phaseBellSwitch">
+              <span class="sw-text" id="lblPhaseBell">호흡 전환 소리 <small>목탁</small></span>
+              <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lblPhaseBell" id="phaseBellSwitch"><span class="track"><span class="knob"></span></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="breath-foot">
+          <div class="stats" id="stats" hidden aria-live="polite">
+            <span class="stat"><b id="statSessions">0회</b>누적 명상</span>
+            <span class="sep">·</span>
+            <span class="stat"><b id="statTime">0분</b>마음 머문 시간</span>
+          </div>
+          <p class="stats-empty" id="statsEmpty">아직 명상 기록이 없어요 · 첫 호흡을 시작해 보세요</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══ TAB 2 : 오늘의 사띠 ═══ -->
+    <section class="panel" id="panel-satti" role="tabpanel" aria-labelledby="tab-satti" hidden>
+      <div class="satti-wrap">
+        <div class="panel-head">
+          <h2>오늘의 사띠</h2>
+          <p class="lead">카드를 두드리면 뒤집히며 새 문장이 나옵니다.</p>
+        </div>
+
+        <div class="deck-filter" role="group" aria-label="카드 종류 고르기">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-filter="jiwol" aria-pressed="false">지월스님 말씀</button>
+          <button type="button" class="chip" data-filter="satti" aria-pressed="false">오늘의 사띠 질문</button>
+          <button type="button" class="chip" data-filter="rest" aria-pressed="false">마음 쉼 문장</button>
+        </div>
+
+        <div class="card-stage">
+          <div class="card3d" id="card3d" role="button" tabindex="0" aria-label="카드를 뒤집어 오늘의 문장 뽑기">
+            <div class="card-inner" id="cardInner">
+              <div class="face face-cover" aria-hidden="true">
+                <svg class="cover-lotus" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+                  <circle cx="60" cy="60" r="41" fill="none" stroke="currentColor" stroke-width=".8" opacity=".35"/>
+                  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M60 80 C46 72 40 54 60 34 C80 54 74 72 60 80 Z"/>
+                    <path d="M60 80 C45 76 31 65 33 46 C46 51 57 61 60 80 Z"/>
+                    <path d="M60 80 C75 76 89 65 87 46 C74 51 63 61 60 80 Z"/>
+                    <path d="M60 82 C44 84 25 80 18 67 C33 63 50 67 60 82 Z" opacity=".85"/>
+                    <path d="M60 82 C76 84 95 80 102 67 C87 63 70 67 60 82 Z" opacity=".85"/>
+                    <path d="M60 84 C58 93 52 99 43 101" opacity=".6"/>
+                    <path d="M60 84 C62 93 68 99 77 101" opacity=".6"/>
+                  </g>
+                </svg>
+                <p class="cover-title">오늘의 사띠</p>
+                <p class="cover-sub">두드려서 한 장 뽑아 보세요</p>
+              </div>
+              <div class="face face-content" id="cardFace">
+                <div class="card-top">
+                  <span class="badge satti" id="cardBadge">오늘의 사띠 질문</span>
+                  <span class="card-topic" id="cardTopic" hidden></span>
+                </div>
+                <p class="card-text" id="cardText"></p>
+                <p class="card-sub" id="cardSub" hidden></p>
+                <p class="card-source" id="cardSource"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn" id="btnBookmark" aria-pressed="false" disabled>
+            <svg class="bm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4.2L5.5 20V5.5a1 1 0 0 1 1-1Z"/></svg>
+            <span class="bm-label">간직하기</span>
+          </button>
+          <button type="button" class="btn primary" id="btnDraw">다른 카드 뽑기</button>
+        </div>
+
+        <p class="deck-note" id="deckNote"></p>
+
+        <div class="saved-zone">
+          <button type="button" class="btn wide" id="btnSaved" aria-expanded="false" aria-controls="savedList">간직한 문장 <span id="savedCount">0</span>장 보기</button>
+          <ul class="saved-list" id="savedList" hidden></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 3 : 마음 연등 ═══ -->
+    <section class="panel" id="panel-lantern" role="tabpanel" aria-labelledby="tab-lantern" hidden>
+      <div class="lantern-wrap">
+        <div class="panel-head">
+          <h2>마음 연등</h2>
+          <p class="lead">소원, 내려놓고 싶은 마음, 감사한 한 줄을 적어 연등에 실어 보세요.</p>
+        </div>
+
+        <div class="pond-wrap">
+          <svg id="pondScene" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="달빛 아래 연꽃 연등이 떠 있는 연못">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="sky-a"/><stop offset="1" class="sky-b"/>
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="water-a"/><stop offset="1" class="water-b"/>
+              </linearGradient>
+              <radialGradient id="moonHalo">
+                <stop offset="0" class="mh-a"/><stop offset="1" class="mh-b"/>
+              </radialGradient>
+              <radialGradient id="glowPink">
+                <stop offset="0" stop-color="#F6A9BB" stop-opacity=".62"/>
+                <stop offset=".55" stop-color="#F09DB0" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#F09DB0" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="glowGold">
+                <stop offset="0" stop-color="#F3D48E" stop-opacity=".62"/>
+                <stop offset=".55" stop-color="#EDC980" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#EDC980" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="glowJade">
+                <stop offset="0" stop-color="#A6DDCA" stop-opacity=".58"/>
+                <stop offset=".55" stop-color="#9BD2BF" stop-opacity=".2"/>
+                <stop offset="1" stop-color="#9BD2BF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#skyGrad)"/>
+            <g>
+              <circle class="star" cx="34" cy="26" r="1.2"/>
+              <circle class="star" cx="70" cy="48" r=".9" style="animation-delay:-1.4s"/>
+              <circle class="star" cx="112" cy="22" r="1.1" style="animation-delay:-2.6s"/>
+              <circle class="star" cx="150" cy="56" r=".8" style="animation-delay:-.8s"/>
+              <circle class="star" cx="196" cy="30" r="1.2" style="animation-delay:-3.1s"/>
+              <circle class="star" cx="238" cy="60" r=".9" style="animation-delay:-1.9s"/>
+              <circle class="star" cx="268" cy="24" r="1" style="animation-delay:-2.2s"/>
+              <circle class="star" cx="358" cy="34" r="1.1" style="animation-delay:-3.6s"/>
+              <circle class="star" cx="382" cy="72" r=".8" style="animation-delay:-1.1s"/>
+              <circle class="star" cx="246" cy="14" r=".9" style="animation-delay:-.4s"/>
+              <circle class="star" cx="128" cy="84" r=".8" style="animation-delay:-2.9s"/>
+              <circle class="star" cx="56" cy="82" r=".9" style="animation-delay:-1.6s"/>
+            </g>
+            <circle cx="318" cy="58" r="46" fill="url(#moonHalo)"/>
+            <circle cx="318" cy="58" r="17" class="moon"/>
+            <path class="hills" d="M0 122 C40 100 78 110 112 124 C150 106 186 94 228 116 C262 102 296 108 330 120 C356 110 380 112 400 118 L400 150 L0 150 Z"/>
+            <rect y="142" width="400" height="108" fill="url(#waterGrad)"/>
+            <path class="hills front" d="M0 142 C30 130 58 134 84 142 Z"/>
+            <path class="hills front" d="M316 142 C342 128 372 128 400 140 L400 142 Z"/>
+            <g class="ripple">
+              <path d="M46 176 h44"/><path d="M250 170 h36"/><path d="M158 196 h52"/><path d="M318 206 h40"/><path d="M70 226 h60"/><path d="M212 238 h46"/>
+              <path d="M286 96 q10 -4 20 0 q10 4 20 0" opacity=".0"/>
+            </g>
+            <g id="lanternLayer"></g>
+          </svg>
+        </div>
+        <p class="pond-caption" id="pondCaption">아직 띄운 연등이 없어요 · 첫 연등을 띄워 보세요</p>
+
+        <form class="lantern-form" id="lanternForm" novalidate>
+          <div class="row-group" role="group" aria-label="연등에 담을 마음">
+            <span class="row-label">마음</span>
+            <button type="button" class="chip" data-kind="wish" aria-pressed="true">소원</button>
+            <button type="button" class="chip" data-kind="letgo" aria-pressed="false">내려놓기</button>
+            <button type="button" class="chip" data-kind="thank" aria-pressed="false">감사</button>
+          </div>
+          <div class="row-group" role="group" aria-label="연등 색상">
+            <span class="row-label">빛깔</span>
+            <button type="button" class="color-chip" data-color="pink" aria-pressed="true"><span class="dot" style="background:#E2849A"></span>연꽃분홍</button>
+            <button type="button" class="color-chip" data-color="gold" aria-pressed="false"><span class="dot" style="background:#D9B66C"></span>달빛금색</button>
+            <button type="button" class="color-chip" data-color="jade" aria-pressed="false"><span class="dot" style="background:#6FB3A2"></span>옥색</button>
+          </div>
+          <label class="sr-only" for="lanternText">연등에 적을 한 줄</label>
+          <div class="lantern-input-row">
+            <input id="lanternText" type="text" maxlength="60" placeholder="예) 오늘 하루 감사했습니다" autocomplete="off" enterkeyhint="done">
+            <button type="submit" class="btn primary" id="btnLantern">연등 띄우기</button>
+          </div>
+          <p class="form-hint" id="lanternHint">60자까지 · 적은 글은 이 기기 안에만 저장됩니다</p>
+        </form>
+
+        <section class="record-zone" aria-label="내가 띄운 연등">
+          <h3 class="section-title">내가 띄운 연등 <span class="count" id="lanternCount"></span></h3>
+          <ul class="lantern-list" id="lanternList"></ul>
+          <p class="lantern-empty" id="lanternEmpty">아직 띄운 연등이 없어요. 첫 연등을 띄워 보세요.</p>
+        </section>
+
+        <p class="privacy-note">연등과 감사 메모는 외부 서버로 보내지 않고, 오직 이 기기 안에만 저장됩니다.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="명상 화면">
+    <div class="tabbar-inner" role="tablist" aria-label="세 가지 명상">
+      <button type="button" class="tab" id="tab-breath" role="tab" data-tab="breath" aria-selected="true" aria-controls="panel-breath">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7.5a2.2 2.2 0 1 1-2.2 2.2"/></svg>
+        <span>숨 고르기</span>
+      </button>
+      <button type="button" class="tab" id="tab-satti" role="tab" data-tab="satti" aria-selected="false" aria-controls="panel-satti" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+        <span>오늘의 사띠</span>
+      </button>
+      <button type="button" class="tab" id="tab-lantern" role="tab" data-tab="lantern" aria-selected="false" aria-controls="panel-lantern" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c1.7 2 2.5 3.7 2.5 5.2 0 1.6-1.1 2.8-2.5 2.8s-2.5-1.2-2.5-2.8c0-1.5.8-3.2 2.5-5.2Z"/><path d="M5 15.5c2.3-1.4 4.6-2 7-2s4.7.6 7 2"/><path d="M4.5 15.5c1.8 3 4.4 4.5 7.5 4.5s5.7-1.5 7.5-4.5"/></svg>
+        <span>마음 연등</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" id="confirmSheet" role="alertdialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetMsg" hidden>
+    <h2 id="sheetTitle">확인</h2>
+    <p id="sheetMsg"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="sheetCancel">취소</button>
+      <button type="button" class="btn danger" id="sheetOk">확인</button>
+    </div>
+  </div>
+
+  <div class="dialog info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+    <h2 id="infoTitle">안내</h2>
+    <div class="info-body">
+      <section>
+        <h3>이 화면이 지키는 것</h3>
+        <ul>
+          <li>외부 서버와 통신하지 않습니다. 인터넷 연결이 없어도 그대로 동작합니다.</li>
+          <li>광고·분석·추적 코드가 하나도 없습니다.</li>
+          <li>명상 기록, 간직한 문장, 연등과 메모는 오직 이 기기 안에만 저장되며 밖으로 보내지 않습니다.</li>
+        </ul>
+      </section>
+      <section>
+        <h3>말씀의 출처</h3>
+        <p><strong>지월스님 말씀</strong> 카드는 김포 붓다정사 지월스님 말씀 바탕으로, 확인된 두 법문(2026.12.14 〈본말전도(本末顚倒)〉, 2026.12.30 〈‘알고 있음’(法相)의 함정〉)에서 그대로 옮겼습니다.</p>
+        <p><strong>오늘의 사띠 질문</strong>과 <strong>마음 쉼 문장</strong>은 지월스님 말씀이 아니라 이 웹에서 새로 쓴 문장입니다. 카드마다 출처를 정확히 구분해 표시합니다.</p>
+      </section>
+      <section>
+        <h3>함께 알아 두실 것</h3>
+        <p>이 명상은 의료 행위나 전문 심리 상담을 대체하지 않습니다. 몸과 마음에 걱정되는 증상이 있으면 의료·상담 전문가와 이야기해 주세요.</p>
+        <p>종소리와 목탁 소리는 기기 안에서 직접 합성하며, 종소리 스위치로 언제든 끌 수 있습니다.</p>
+      </section>
+    </div>
+    <button type="button" class="btn primary wide" id="infoClose">닫기</button>
+  </div>
+</div>
+
+<div class="sr-only" id="srAnnounce" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────── 공통 도우미 ───────── */
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var store = {
+  get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} },
+  keys: function(prefix){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf(prefix) === 0) out.push(k);
+      }
+    } catch(e){}
+    return out;
+  }
+};
+var sget = function(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } };
+var sset = function(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} };
+
+var announce = function(msg){
+  var el = $('#srAnnounce');
+  if (!el) return;
+  el.textContent = '';
+  setTimeout(function(){ el.textContent = msg; }, 30);
+};
+
+/* ───────── 안내 모달 · 확인 시트 ───────── */
+var overlay = $('#overlay'), confirmSheet = $('#confirmSheet'), infoModal = $('#infoModal');
+var confirmResolve = null, lastFocus = null;
+
+function focusables(root){
+  return $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', root).filter(function(el){
+    return !el.disabled && el.offsetParent !== null;
+  });
+}
+function openOverlay(which){
+  lastFocus = document.activeElement;
+  overlay.hidden = false;
+  confirmSheet.hidden = which !== 'confirm';
+  infoModal.hidden = which !== 'info';
+  document.body.classList.add('modal-open');
+  var root = which === 'confirm' ? confirmSheet : infoModal;
+  requestAnimationFrame(function(){
+    var f = focusables(root);
+    if (f.length) f[0].focus();
+  });
+}
+function closeOverlay(){
+  overlay.hidden = true;
+  confirmSheet.hidden = true;
+  infoModal.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(e){} }
+}
+function askConfirm(opts){
+  return new Promise(function(resolve){
+    confirmResolve = resolve;
+    $('#sheetTitle').textContent = opts.title || '확인';
+    $('#sheetMsg').textContent = opts.message || '';
+    $('#sheetOk').textContent = opts.okLabel || '확인';
+    $('#sheetCancel').textContent = opts.cancelLabel || '취소';
+    openOverlay('confirm');
+  });
+}
+function settleConfirm(val){
+  closeOverlay();
+  if (confirmResolve){
+    var r = confirmResolve;
+    confirmResolve = null;
+    r(val);
+  }
+}
+$('#sheetOk').addEventListener('click', function(){ settleConfirm(true); });
+$('#sheetCancel').addEventListener('click', function(){ settleConfirm(false); });
+$('#infoBtn').addEventListener('click', function(){ openOverlay('info'); });
+$('#infoClose').addEventListener('click', function(){ closeOverlay(); });
+overlay.addEventListener('click', function(e){
+  if (e.target !== overlay) return;
+  if (!confirmSheet.hidden) settleConfirm(false);
+  else closeOverlay();
+});
+document.addEventListener('keydown', function(e){
+  if (overlay.hidden) return;
+  if (e.key === 'Escape'){
+    e.preventDefault();
+    if (!confirmSheet.hidden) settleConfirm(false);
+    else closeOverlay();
+    return;
+  }
+  if (e.key === 'Tab'){
+    var root = !confirmSheet.hidden ? confirmSheet : infoModal;
+    var f = focusables(root);
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ───────── 탭 이동 ───────── */
+var tabEls = $$('.tab');
+var panelEls = $$('.panel');
+var currentTab = 'breath';
+function showTab(name, opts){
+  opts = opts || {};
+  currentTab = name;
+  tabEls.forEach(function(t){
+    var on = t.dataset.tab === name;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+  });
+  panelEls.forEach(function(p){ p.hidden = p.id !== 'panel-' + name; });
+  document.body.dataset.tab = name;
+  if (opts.persist !== false) sset('bh_tab', name);
+  if (name === 'lantern' && typeof ensureSceneBuilt === 'function') ensureSceneBuilt();
+  if (opts.scroll !== false) window.scrollTo(0, 0);
+}
+tabEls.forEach(function(t){
+  t.addEventListener('click', function(){ showTab(t.dataset.tab, {}); });
+  t.addEventListener('keydown', function(e){
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    var i = tabEls.indexOf(t);
+    var ni = (i + (e.key === 'ArrowRight' ? 1 : tabEls.length - 1)) % tabEls.length;
+    tabEls[ni].focus();
+    showTab(tabEls[ni].dataset.tab, {});
+  });
+});
+
+/* ───────── 소리 : 싱잉볼 · 목탁 합성 ───────── */
+var audioCtx = null;
+function getCtx(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume().catch(function(){});
+    return audioCtx;
+  } catch(e){ return null; }
+}
+function bowlSound(soft){
+  var ctx = getCtx();
+  if (!ctx) return;
+  try {
+    var t0 = ctx.currentTime + 0.03;
+    var out = ctx.createGain();
+    out.gain.value = soft ? 0.34 : 0.5;
+    out.connect(ctx.destination);
+    var base = 174;
+    var parts = [[1, 0.5, 7.5], [2.01, 0.24, 5.4], [2.74, 0.14, 3.8], [4.07, 0.07, 2.6], [5.45, 0.035, 1.8]];
+    parts.forEach(function(p, i){
+      var o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(base * p[0] + i * 0.35, t0);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(p[1], t0 + 0.035);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
+      o.connect(g);
+      g.connect(out);
+      o.start(t0);
+      o.stop(t0 + p[2] + 0.1);
+    });
+  } catch(e){}
+}
+function woodBlock(){
+  var ctx = getCtx();
+  if (!ctx) return;
+  try {
+    var t0 = ctx.currentTime + 0.01;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.17);
+    g.connect(ctx.destination);
+    var o = ctx.createOscillator();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(680, t0);
+    o.frequency.exponentialRampToValueAtTime(300, t0 + 0.05);
+    o.connect(g);
+    o.start(t0);
+    o.stop(t0 + 0.2);
+    var len = Math.floor(ctx.sampleRate * 0.05);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1100;
+    bp.Q.value = 1.4;
+    var ng = ctx.createGain();
+    ng.gain.value = 0.22;
+    src.connect(bp);
+    bp.connect(ng);
+    ng.connect(ctx.destination);
+    src.start(t0);
+  } catch(e){}
+}
+
+/* ───────── TAB 1 : 숨 고르기 ───────── */
+var RHYTHMS = {
+  '444': { phases: [{ kind: 'in', label: '들이마셔요', ms: 4000 }, { kind: 'hold', label: '머무르세요', ms: 4000 }, { kind: 'out', label: '내쉬어요', ms: 4000 }],
+           summary: '4초 들이마시고 · 4초 머물고 · 4초 내쉬어요' },
+  '46': { phases: [{ kind: 'in', label: '들이마셔요', ms: 4000 }, { kind: 'out', label: '내쉬어요', ms: 6000 }],
+          summary: '4초 들이마시고 · 6초 길게 내쉬어요' },
+  'free': { phases: null, summary: '정해진 리듬 없이, 숨을 있는 그대로 지켜봅니다' }
+};
+var DURATIONS = [1, 3, 5, 10];
+var CLOSING_LINES = [
+  '오늘의 숨 한 모금을 온전히 다녀왔어요.',
+  '많이 하지 않아도 괜찮아요. 돌아온 것만으로 충분합니다.',
+  '내쉬는 숨처럼, 마음도 조금 가벼워졌기를.',
+  '숨이 고요해지면 마음도 그 자리에 머뭅니다.',
+  '이 고요를 오늘 하루 어디든 가지고 가세요.',
+  '잘 머물렀어요. 이제 천천히 눈을 떠 보세요.'
+];
+
+var sel = { rhythm: '444', minutes: 3, bell: true, phaseBell: false };
+var run = { state: 'idle', totalMs: 180000, anchor: 0, elapsed: 0, lastPhase: 0, raf: 0 };
+
+var ringSession = $('#ringSession'), ringPhase = $('#ringPhase');
+var lotusScale = $('#lotusScale');
+var C_SESSION = 2 * Math.PI * 150, C_PHASE = 2 * Math.PI * 134;
+ringSession.style.strokeDasharray = C_SESSION + ' ' + C_SESSION;
+ringSession.style.strokeDashoffset = C_SESSION;
+ringPhase.style.strokeDasharray = C_PHASE + ' ' + C_PHASE;
+ringPhase.style.strokeDashoffset = C_PHASE;
+
+var phaseLabelEl = $('#phaseLabel'), phaseCountEl = $('#phaseCount'), centerTimeEl = $('#centerTime');
+var btnStart = $('#btnStart'), btnPause = $('#btnPause'), btnReset = $('#btnReset');
+var closingEl = $('#closing'), closingLineEl = $('#closingLine');
+var prevLabel = '', prevCount = '';
+
+function fmt(ms){
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+function fmtLong(sec){
+  var m = Math.floor(sec / 60);
+  if (m < 1) return '1분 미만';
+  if (m < 60) return m + '분';
+  return Math.floor(m / 60) + '시간 ' + (m % 60 ? (m % 60) + '분' : '');
+}
+function ease(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+function setPhase(label, count){
+  if (label !== prevLabel){ phaseLabelEl.textContent = label; prevLabel = label; }
+  if (count !== prevCount){ phaseCountEl.textContent = count; prevCount = count; }
+}
+function setLotus(s){
+  lotusScale.classList.remove('idle');
+  lotusScale.setAttribute('transform', 'scale(' + s.toFixed(4) + ')');
+}
+function applyIdleLotus(){
+  lotusScale.removeAttribute('transform');
+  lotusScale.classList.add('idle');
+}
+function showClosing(line){
+  closingLineEl.textContent = line;
+  closingEl.hidden = false;
+  // 애니메이션 다시 재생
+  closingLineEl.style.animation = 'none';
+  void closingLineEl.offsetWidth;
+  closingLineEl.style.animation = '';
+}
+function hideClosing(){ closingEl.hidden = true; }
+
+function syncChips(){
+  $$('#rhythmRow .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.rhythm === sel.rhythm ? 'true' : 'false'); });
+  $$('#timeRow .chip').forEach(function(c){ c.setAttribute('aria-pressed', Number(c.dataset.min) === sel.minutes ? 'true' : 'false'); });
+  var bs = $('#bellSwitch'), ps = $('#phaseBellSwitch');
+  bs.setAttribute('aria-checked', sel.bell ? 'true' : 'false');
+  ps.setAttribute('aria-checked', sel.phaseBell ? 'true' : 'false');
+  ps.disabled = !sel.bell;
+  ps.setAttribute('aria-disabled', sel.bell ? 'false' : 'true');
+  var lock = run.state === 'running' || run.state === 'paused';
+  $$('#rhythmRow .chip, #timeRow .chip').forEach(function(c){ c.disabled = lock; });
+}
+function syncButtons(){
+  if (run.state === 'idle'){ btnStart.textContent = '시작'; btnStart.disabled = false; btnPause.disabled = true; btnReset.disabled = true; }
+  else if (run.state === 'running'){ btnStart.textContent = '명상 중'; btnStart.disabled = true; btnPause.disabled = false; btnReset.disabled = false; }
+  else if (run.state === 'paused'){ btnStart.textContent = '계속하기'; btnStart.disabled = false; btnPause.disabled = true; btnReset.disabled = false; }
+  else { btnStart.textContent = '다시 시작'; btnStart.disabled = false; btnPause.disabled = true; btnReset.disabled = false; }
+  syncChips();
+}
+function updateIdleView(){
+  run.totalMs = sel.minutes * 60000;
+  centerTimeEl.textContent = fmt(run.totalMs);
+  setPhase('숨을 고르세요', RHYTHMS[sel.rhythm].summary);
+  ringSession.style.strokeDashoffset = C_SESSION;
+  ringPhase.style.strokeDashoffset = C_PHASE;
+  ringPhase.style.opacity = RHYTHMS[sel.rhythm].phases ? '1' : '0';
+  ringSession.style.opacity = RHYTHMS[sel.rhythm].phases ? '1' : '0.35';
+}
+function renderStats(){
+  var s = parseInt(store.get('bh_stat_sessions') || '0', 10) || 0;
+  var sec = parseInt(store.get('bh_stat_seconds') || '0', 10) || 0;
+  var wrap = $('#stats'), empty = $('#statsEmpty');
+  if (!s){ wrap.hidden = true; empty.hidden = false; return; }
+  empty.hidden = true;
+  wrap.hidden = false;
+  $('#statSessions').textContent = s + '회';
+  $('#statTime').textContent = fmtLong(sec);
+}
+function recordSession(){
+  var prevS = parseInt(store.get('bh_stat_sessions') || '0', 10) || 0;
+  var prevSec = parseInt(store.get('bh_stat_seconds') || '0', 10) || 0;
+  var addSec = Math.round(run.totalMs / 1000);
+  store.set('bh_stat_sessions', String(prevS + 1));
+  store.set('bh_stat_seconds', String(prevSec + addSec));
+  store.set('bh_stat_last', new Date().toISOString());
+  renderStats();
+}
+
+function renderRunning(el){
+  var total = run.totalMs;
+  centerTimeEl.textContent = fmt(total - el);
+  ringSession.style.strokeDashoffset = C_SESSION * (1 - Math.min(1, el / total));
+  var R = RHYTHMS[sel.rhythm];
+  if (R.phases){
+    var cycle = 0;
+    R.phases.forEach(function(p){ cycle += p.ms; });
+    var t = el % cycle, idx = 0;
+    while (idx < R.phases.length - 1 && t >= R.phases[idx].ms){ t -= R.phases[idx].ms; idx++; }
+    var ph = R.phases[idx];
+    var f = t / ph.ms;
+    if (idx !== run.lastPhase){
+      run.lastPhase = idx;
+      if (sel.bell && sel.phaseBell && el > 300) woodBlock();
+    }
+    setPhase(ph.label, Math.max(1, Math.ceil((ph.ms - t) / 1000)) + '초');
+    ringPhase.style.opacity = '1';
+    ringPhase.style.strokeDashoffset = C_PHASE * (1 - f);
+    var s;
+    if (ph.kind === 'in') s = 0.72 + 0.28 * ease(f);
+    else if (ph.kind === 'hold') s = 1;
+    else s = 1 - 0.28 * ease(f);
+    setLotus(s);
+  } else {
+    ringPhase.style.opacity = '0';
+    setPhase('고요히 머무르세요', '숨에 이름을 붙이지 않고 지켜봅니다');
+    setLotus(0.86 + 0.1 * Math.sin(el / 2400));
+  }
+}
+
+function tick(){
+  if (run.state !== 'running') return;
+  var el = performance.now() - run.anchor;
+  if (el >= run.totalMs){ el = run.totalMs; run.elapsed = el; renderRunning(el); finishSession(); return; }
+  run.elapsed = el;
+  renderRunning(el);
+  run.raf = requestAnimationFrame(tick);
+}
+function startSession(){
+  if (run.state === 'running') return;
+  if (run.state === 'paused'){
+    run.anchor = performance.now() - run.elapsed;
+  } else {
+    run.totalMs = sel.minutes * 60000;
+    run.elapsed = 0;
+    run.anchor = performance.now();
+    run.lastPhase = 0;
+    hideClosing();
+    if (sel.bell) bowlSound(false);
+  }
+  run.state = 'running';
+  syncButtons();
+  cancelAnimationFrame(run.raf);
+  run.raf = requestAnimationFrame(tick);
+  announce(run.elapsed > 0 ? '명상을 이어 갑니다' : '명상을 시작합니다');
+}
+function pauseSession(){
+  if (run.state !== 'running') return;
+  run.elapsed = Math.min(run.totalMs, performance.now() - run.anchor);
+  run.state = 'paused';
+  cancelAnimationFrame(run.raf);
+  setPhase('잠시 멈췄어요', '이어 가려면 계속하기를 눌러 주세요');
+  syncButtons();
+  announce('명상을 잠시 멈췄습니다');
+}
+function resetSession(silent){
+  cancelAnimationFrame(run.raf);
+  run.state = 'idle';
+  run.elapsed = 0;
+  hideClosing();
+  applyIdleLotus();
+  updateIdleView();
+  syncButtons();
+  if (!silent) announce('처음 상태로 돌아왔습니다');
+}
+function finishSession(){
+  cancelAnimationFrame(run.raf);
+  run.state = 'done';
+  run.elapsed = run.totalMs;
+  centerTimeEl.textContent = fmt(0);
+  ringSession.style.strokeDashoffset = 0;
+  ringSession.style.opacity = '1';
+  ringPhase.style.strokeDashoffset = C_PHASE;
+  ringPhase.style.opacity = RHYTHMS[sel.rhythm].phases ? '1' : '0';
+  setPhase('고요히 잘 머무르셨어요', '오늘의 숨을 온전히 다녀왔어요');
+  applyIdleLotus();
+  if (sel.bell) bowlSound(true);
+  showClosing(CLOSING_LINES[Math.floor(Math.random() * CLOSING_LINES.length)]);
+  recordSession();
+  syncButtons();
+  announce('명상을 마쳤습니다');
+}
+
+btnStart.addEventListener('click', startSession);
+btnPause.addEventListener('click', pauseSession);
+btnReset.addEventListener('click', function(){ resetSession(false); });
+
+$('#rhythmRow').addEventListener('click', function(e){
+  var c = e.target.closest('.chip');
+  if (!c || c.disabled) return;
+  var wasDone = run.state === 'done';
+  sel.rhythm = c.dataset.rhythm;
+  sset('bh_rhythm', sel.rhythm);
+  if (wasDone) resetSession(true);
+  syncChips();
+  if (run.state === 'idle') updateIdleView();
+});
+$('#timeRow').addEventListener('click', function(e){
+  var c = e.target.closest('.chip');
+  if (!c || c.disabled) return;
+  var wasDone = run.state === 'done';
+  sel.minutes = Number(c.dataset.min);
+  sset('bh_minutes', String(sel.minutes));
+  if (wasDone) resetSession(true);
+  syncChips();
+  if (run.state === 'idle') updateIdleView();
+});
+function bindSwitch(id, getter, setter){
+  var sw = $('#' + id);
+  sw.addEventListener('click', function(){
+    setter(!getter());
+    syncChips();
+  });
+}
+bindSwitch('bellSwitch', function(){ return sel.bell; }, function(v){
+  sel.bell = v;
+  sset('bh_bell', v ? '1' : '0');
+  if (v && run.state !== 'running') bowlSound(true);
+});
+bindSwitch('phaseBellSwitch', function(){ return sel.phaseBell; }, function(v){
+  if (!sel.bell) return;
+  sel.phaseBell = v;
+  sset('bh_phasebell', v ? '1' : '0');
+});
+$$('.switch-row').forEach(function(row){
+  row.addEventListener('click', function(e){
+    if (e.target.closest('.switch')) return;
+    var sw = $('#' + row.dataset.switch);
+    if (sw && !sw.disabled) sw.click();
+  });
+});
+
+(function initBreath(){
+  var r = sget('bh_rhythm'); if (r && RHYTHMS[r]) sel.rhythm = r;
+  var m = parseInt(sget('bh_minutes') || '', 10); if (DURATIONS.indexOf(m) >= 0) sel.minutes = m;
+  sel.bell = sget('bh_bell') !== '0';
+  sel.phaseBell = sget('bh_phasebell') === '1';
+  updateIdleView();
+  applyIdleLotus();
+  syncButtons();
+  renderStats();
+})();
+
+/* ───────── TAB 2 : 오늘의 사띠 ───────── */
+/* 지월스님 말씀 — 실제로 확인된 두 법문에서 그대로 옮긴 문장만 둡니다.
+   앞으로 스님께서 보내 주시는 새 법문은 이 배열에 { id, topic, date, text, sub } 형태로 더하면 됩니다. */
+var TEACHINGS = [
+  { id: 'jw-bonmal-1', topic: '〈본말전도(本末顚倒)〉', date: '2026.12.14',
+    text: '『금강경』 기도나 독송을 많이 했다는 분이 ‘아상·법상·비법상’이 그대로면, 이는 더욱 이상한 것입니다. 이는 벽돌을 갈아서 거울을 만드는 것과 같으며, 모래로 밥을 짓는 것과 같습니다. 본말이 전도된 것입니다.' },
+  { id: 'jw-bonmal-2', topic: '〈본말전도(本末顚倒)〉', date: '2026.12.14',
+    text: '심지어 ‘내가 금강경을 이만큼이나 읽었다’는 아상(我相)을 가진다면, 그는 뗏목을 짊어지고 산으로 올라간 격입니다.',
+    sub: '‘본말전도’는 근본 목적인 ‘집착의 소멸과 마음의 자유’는 잊어버린 채, 수단과 방편인 ‘형식·횟수·개념’에만 매달리는 현상입니다.' },
+  { id: 'jw-bonmal-3', topic: '〈본말전도(本末顚倒)〉', date: '2026.12.14',
+    text: '‘정말로 금강경 기도를 하셨습니까!’ 그렇다면 아마도 참회의 눈물이 바다는 되지 않을지라도, 작은 연못은 될 것입니다.' },
+  { id: 'jw-beopsang-1', topic: '〈‘알고 있음’(法相)의 함정〉', date: '2026.12.30',
+    text: '오래 공부한 분들께 찾아오는 가장 정교한 함정은 이러한 ‘알고 있음’의 함정, 즉 법상(法相)입니다. 그래서 잘못도 보이고, 판단하고 지적할 것이 많습니다.' },
+  { id: 'jw-beopsang-2', topic: '〈‘알고 있음’(法相)의 함정〉', date: '2026.12.30',
+    text: '《금강경》에서 부처님께서는 말씀하셨습니다. “법조차 마땅히 버려야 하거늘, 하물며 법이 아닌 것이랴.”' },
+  { id: 'jw-beopsang-3', topic: '〈‘알고 있음’(法相)의 함정〉', date: '2026.12.30',
+    text: '수행이란 남과 세상이 아닌, 오직 나 자신을 있는 그대로 비추어야 합니다. 모두 ‘내 탓’입니다. 또한 마주하는 모든 인연을 반면교사(反面敎師)로 삼아 나를 낮추는 길입니다.',
+    sub: '송광사 행자실의 글 — 불심 즉 하심(佛心 則 下心)' }
+];
+
+/* 오늘의 사띠 질문 — 지월스님 말씀이 아니라 이 웹에서 새로 쓴 문장입니다. */
+var SATTI_QUESTIONS = [
+  { id: 'sq-1', text: '지금 숨은 어디쯤에 머물러 있나요? 코끝, 가슴, 배 — 그 자리를 가만히 느껴 봅니다.' },
+  { id: 'sq-2', text: '오늘 마음에 가장 오래 머문 생각은 무엇이었나요? 판단하지 않고 이름만 붙여 봅니다.' },
+  { id: 'sq-3', text: '‘이건 내 생각일 뿐이야’라고 말해 볼 수 있는 순간이 오늘 있었나요?' },
+  { id: 'sq-4', text: '지금 어깨와 턱에 힘이 들어 있지는 않나요? 숨을 내쉬며 한 번 풀어 봅니다.' },
+  { id: 'sq-5', text: '오늘 누군가에게 고마웠던 작은 일 하나를 떠올려 봅니다.' },
+  { id: 'sq-6', text: '누군가를 평가하고 싶은 마음이 들었다면, 그 마음은 나에게 무엇을 말해 주나요?' },
+  { id: 'sq-7', text: '이 순간 내가 내려놓고 싶은 ‘뗏목’ 하나는 무엇인가요?' },
+  { id: 'sq-8', text: '오늘의 나는 어제의 나와 조금 다르다면, 어떤 점인가요?' },
+  { id: 'sq-9', text: '소리를 들을 때 ‘듣는 나’는 어디에 있나요?' },
+  { id: 'sq-10', text: '지금 이 자리에서, 숨 한 번을 온전히 다고 갈 수 있나요?' },
+  { id: 'sq-11', text: '오늘 애써 참았던 일이 있다면, 그 마음에 조용히 이름을 붙여 봅니다.' },
+  { id: 'sq-12', text: '걱정이 떠오르면 ‘그다음은?’ 하고 스스로에게 한 번 물어 봅니다.' }
+];
+
+/* 마음 쉼 문장 — 지월스님 말씀이 아니라 이 웹에서 새로 쓴 문장입니다. */
+var REST_LINES = [
+  { id: 'rl-1', text: '숨을 내쉬면, 어깨가 먼저 내려앉습니다.' },
+  { id: 'rl-2', text: '이 순간은 이미 지나가고 있습니다. 붙잡지 않아도 괜찮아요.' },
+  { id: 'rl-3', text: '소리는 들리고, 마음은 그 소리를 지나갑니다.' },
+  { id: 'rl-4', text: '서두르지 않아도, 숨은 제 시간에 제자리로 돌아옵니다.' },
+  { id: 'rl-5', text: '마음이 흔들리는 것도 알아차림입니다.' },
+  { id: 'rl-6', text: '오늘 아침, 아직 아무 일도 일어나지 않은 이 숨을 삽니다.' },
+  { id: 'rl-7', text: '잘하지 않으려고 해도 괜찮은 것이 이 시간입니다.' },
+  { id: 'rl-8', text: '가벼워지고 싶다면, 먼저 하나를 내려놓아 보세요.' }
+];
+
+var DECK = [];
+TEACHINGS.forEach(function(t){ DECK.push({ id: t.id, kind: 'jiwol', topic: t.topic, date: t.date, text: t.text, sub: t.sub || '' }); });
+SATTI_QUESTIONS.forEach(function(t){ DECK.push({ id: t.id, kind: 'satti', text: t.text }); });
+REST_LINES.forEach(function(t){ DECK.push({ id: t.id, kind: 'rest', text: t.text }); });
+
+var KIND_BADGE = { jiwol: '지월스님 말씀', satti: '오늘의 사띠 질문', rest: '마음 쉼 문장' };
+var KIND_CLS = { jiwol: 'jiwol', satti: 'satti', rest: 'satti' };
+
+var card3d = $('#card3d'), cardFace = $('#cardFace');
+var cardBadge = $('#cardBadge'), cardTopic = $('#cardTopic'), cardText = $('#cardText'), cardSub = $('#cardSub'), cardSource = $('#cardSource');
+var btnBookmark = $('#btnBookmark'), btnDraw = $('#btnDraw'), btnSaved = $('#btnSaved');
+var savedList = $('#savedList'), savedCount = $('#savedCount');
+
+var filter = 'all';
+var currentCard = null;
+var revealed = false;
+var flipping = false;
+var lastId = null;
+var bag = [], bagKey = '';
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pool(){ return filter === 'all' ? DECK : DECK.filter(function(c){ return c.kind === filter; }); }
+function nextCard(){
+  if (bagKey !== filter || !bag.length){
+    bagKey = filter;
+    bag = shuffle(pool().map(function(c){ return c.id; }));
+    if (bag.length > 1 && bag[bag.length - 1] === lastId){
+      var t = bag.pop(); bag.unshift(t);
+    }
+  }
+  var id = bag.pop();
+  lastId = id;
+  for (var i = 0; i < DECK.length; i++) if (DECK[i].id === id) return DECK[i];
+  return pool()[0];
+}
+function sourceLine(card){
+  if (card.kind === 'jiwol') return '김포 붓다정사 지월스님 말씀 · ' + card.date;
+  return '이 웹에서 새로 쓴 문장이에요 · 지월스님 말씀 아님';
+}
+function fillCard(card){
+  currentCard = card;
+  cardBadge.textContent = KIND_BADGE[card.kind];
+  cardBadge.className = 'badge ' + KIND_CLS[card.kind];
+  if (card.topic){ cardTopic.hidden = false; cardTopic.textContent = card.topic; }
+  else { cardTopic.hidden = true; cardTopic.textContent = ''; }
+  cardText.textContent = card.text;
+  if (card.sub){ cardSub.hidden = false; cardSub.textContent = card.sub; }
+  else { cardSub.hidden = true; cardSub.textContent = ''; }
+  cardSource.textContent = sourceLine(card);
+  cardFace.classList.toggle('is-quote', card.kind === 'jiwol');
+  adjustCardHeight();
+  updateBookmarkBtn();
+}
+
+/* 카드 높이를 문장 길이에 맞춰 조절합니다 (짧은 문장은 얇은 한지 쪽지처럼) */
+var measureHost = null;
+function measureCardHeight(){
+  var W = card3d.clientWidth;
+  if (!W) return 420;
+  if (!measureHost){
+    measureHost = document.createElement('div');
+    measureHost.setAttribute('aria-hidden', 'true');
+    measureHost.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;z-index:-1';
+    document.body.appendChild(measureHost);
+  }
+  measureHost.textContent = '';
+  var clone = cardFace.cloneNode(true);
+  $$('[id]', clone).forEach(function(el){ el.removeAttribute('id'); });
+  clone.style.position = 'static';
+  clone.style.height = 'auto';
+  clone.style.width = W + 'px';
+  clone.style.transform = 'none';
+  clone.style.boxShadow = 'none';
+  clone.style.overflow = 'visible';
+  measureHost.appendChild(clone);
+  var h = clone.offsetHeight;
+  measureHost.textContent = '';
+  return h;
+}
+function adjustCardHeight(){
+  var h = measureCardHeight();
+  h = Math.max(220, Math.min(460, Math.round(h)));
+  card3d.style.height = h + 'px';
+}
+window.addEventListener('resize', function(){ if (currentCard) adjustCardHeight(); });
+
+function isSaved(id){ return store.get('bh_bookmark_' + id) !== null; }
+function updateBookmarkBtn(){
+  var on = !!(currentCard && revealed && isSaved(currentCard.id));
+  btnBookmark.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btnBookmark.classList.toggle('on', on);
+  btnBookmark.querySelector('.bm-label').textContent = on ? '간직했어요' : '간직하기';
+}
+function updateDeckNote(){
+  var c = { all: DECK.length, jiwol: TEACHINGS.length, satti: SATTI_QUESTIONS.length, rest: REST_LINES.length };
+  $('#deckNote').textContent = '카드 ' + c.all + '장 · 지월스님 말씀 ' + c.jiwol + ' · 오늘의 사띠 질문 ' + c.satti + ' · 마음 쉼 문장 ' + c.rest + '\n지월스님 말씀은 실제 법문에서 그대로 옮겼고, 사띠 질문과 쉼 문장은 이 웹에서 새로 쓴 문장입니다.';
+  $('#deckNote').style.whiteSpace = 'pre-line';
+}
+
+function revealNow(){
+  revealed = true;
+  card3d.classList.add('revealed');
+  card3d.setAttribute('aria-label', '다음 문장 카드 뽑기');
+  btnBookmark.disabled = false;
+  updateBookmarkBtn();
+}
+function drawNewCard(forceNew){
+  if (flipping) return;
+  if (!currentCard){
+    fillCard(nextCard());
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ revealNow(); }); });
+    return;
+  }
+  if (revealed || forceNew){
+    flipping = true;
+    revealed = false;
+    card3d.classList.remove('revealed');
+    card3d.setAttribute('aria-label', '카드를 뒤집어 오늘의 문장 뽑기');
+    btnBookmark.disabled = true;
+    updateBookmarkBtn();
+    setTimeout(function(){
+      fillCard(nextCard());
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          revealNow();
+          setTimeout(function(){ flipping = false; }, 380);
+        });
+      });
+    }, 340);
+  }
+}
+
+card3d.addEventListener('click', function(){ drawNewCard(false); });
+card3d.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); drawNewCard(false); }
+});
+btnDraw.addEventListener('click', function(){ drawNewCard(true); });
+
+btnBookmark.addEventListener('click', function(){
+  if (!currentCard || !revealed) return;
+  var key = 'bh_bookmark_' + currentCard.id;
+  if (isSaved(currentCard.id)) store.del(key);
+  else store.set(key, String(Date.now()));
+  updateBookmarkBtn();
+  renderSaved();
+});
+
+function savedEntries(){
+  return DECK.filter(function(c){ return isSaved(c.id); }).map(function(c){
+    return { card: c, at: parseInt(store.get('bh_bookmark_' + c.id) || '0', 10) || 0 };
+  }).sort(function(a, b){ return b.at - a.at; });
+}
+function renderSaved(){
+  var entries = savedEntries();
+  savedCount.textContent = String(entries.length);
+  savedList.textContent = '';
+  if (!entries.length){
+    var li0 = document.createElement('li');
+    li0.className = 'saved-empty';
+    li0.textContent = '아직 간직한 문장이 없어요. 마음에 드는 카드에서 ‘간직하기’를 눌러 보세요.';
+    savedList.appendChild(li0);
+    return;
+  }
+  entries.forEach(function(en){
+    var c = en.card;
+    var li = document.createElement('li');
+    li.className = 'saved-item';
+    var badge = document.createElement('span');
+    badge.className = 'badge ' + KIND_CLS[c.kind];
+    badge.textContent = KIND_BADGE[c.kind];
+    var p = document.createElement('p');
+    p.className = 'saved-text';
+    p.textContent = c.text;
+    var foot = document.createElement('div');
+    foot.className = 'saved-foot';
+    var src = document.createElement('span');
+    src.className = 'saved-src';
+    src.textContent = sourceLine(c);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mini-btn';
+    btn.textContent = '빼기';
+    btn.setAttribute('aria-label', '간직한 문장 빼기');
+    btn.addEventListener('click', function(){
+      store.del('bh_bookmark_' + c.id);
+      renderSaved();
+      updateBookmarkBtn();
+    });
+    foot.appendChild(src);
+    foot.appendChild(btn);
+    li.appendChild(badge);
+    li.appendChild(p);
+    li.appendChild(foot);
+    savedList.appendChild(li);
+  });
+}
+
+$$('.deck-filter .chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    filter = chip.dataset.filter;
+    $$('.deck-filter .chip').forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+    bag = []; bagKey = '';
+    if (currentCard && (filter === 'all' || currentCard.kind === filter)){
+      // 지금 문장이 고른 종류에 속하면 그대로 둡니다
+      return;
+    }
+    if (revealed || currentCard) drawNewCard(true);
+  });
+});
+btnSaved.addEventListener('click', function(){
+  var open = savedList.hidden;
+  savedList.hidden = !open;
+  btnSaved.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) setTimeout(function(){ try { savedList.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e){} }, 60);
+});
+
+(function initSatti(){
+  updateDeckNote();
+  renderSaved();
+  updateBookmarkBtn();
+})();
+
+/* ───────── TAB 3 : 마음 연등 ───────── */
+var SVGNS = 'http://www.w3.org/2000/svg';
+var LANTERN_COLORS = {
+  pink: { label: '연꽃분홍', petal: '#F09DB0', petal2: '#D8788F', glow: 'url(#glowPink)', dot: '#E2849A' },
+  gold: { label: '달빛금색', petal: '#EDC980', petal2: '#C99A4C', glow: 'url(#glowGold)', dot: '#D9B66C' },
+  jade: { label: '옥색', petal: '#9BD2BF', petal2: '#67A99E', glow: 'url(#glowJade)', dot: '#6FB3A2' }
+};
+var KIND_LABELS = { wish: '소원', letgo: '내려놓기', thank: '감사' };
+var MAX_SCENE_LANTERNS = 16;
+
+var lanternKind = 'wish';
+var lanternColor = 'pink';
+var sceneBuilt = false;
+
+function hashStr(s){
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function posFor(id){
+  var h = hashStr(id);
+  return {
+    x: 30 + (h % 340),
+    y: 150 + ((h >>> 9) % 66),
+    s: 0.74 + ((h >>> 17) % 44) / 100
+  };
+}
+function createLanternEl(rec, delayMs){
+  var c = LANTERN_COLORS[rec.color] || LANTERN_COLORS.gold;
+  var p = posFor(rec.id);
+  var g = document.createElementNS(SVGNS, 'g');
+  g.setAttribute('class', 'lantern');
+  g.setAttribute('data-id', rec.id);
+  g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + p.s.toFixed(2) + ')');
+  g.style.setProperty('--lc', c.petal);
+  g.style.setProperty('--lc2', c.petal2);
+  var bobDelay = -((hashStr(rec.id) % 54) / 10).toFixed(1);
+  g.innerHTML =
+    '<g class="l-rise" style="animation-delay:' + (delayMs || 0) + 'ms">' +
+      '<g class="l-bob" style="animation-delay:' + bobDelay + 's">' +
+        '<circle class="l-glow" r="30" fill="' + c.glow + '"/>' +
+        '<ellipse class="l-refl" cy="21" rx="12" ry="3.2"/>' +
+        '<ellipse class="l-rim" cy="13" rx="13.5" ry="3.4"/>' +
+        '<g class="l-petals">' +
+          '<path class="lp side" d="M0 12 C-9 4 -10 -8 0 -19 C9 -8 9 4 0 12 Z" transform="rotate(-34 0 11)"/>' +
+          '<path class="lp side" d="M0 12 C-9 4 -10 -8 0 -19 C9 -8 9 4 0 12 Z" transform="rotate(34 0 11)"/>' +
+          '<path class="lp mid" d="M0 13 C-11 4 -11 -10 0 -25 C11 -10 11 4 0 13 Z"/>' +
+        '</g>' +
+        '<ellipse class="l-flame" cy="-2" rx="3.8" ry="6.4"/>' +
+        '<ellipse class="l-flame-core" cy="-0.5" rx="1.8" ry="3"/>' +
+      '</g>' +
+    '</g>';
+  return g;
+}
+function lanternRecords(){
+  var out = [];
+  store.keys('bh_lantern_').forEach(function(k){
+    try {
+      var rec = JSON.parse(store.get(k) || 'null');
+      if (rec && rec.id && rec.text) out.push(rec);
+    } catch(e){}
+  });
+  out.sort(function(a, b){ return (a.at || 0) - (b.at || 0); });
+  return out;
+}
+function updatePondCaption(){
+  var n = lanternRecords().length;
+  $('#pondCaption').textContent = n
+    ? '연못 위에 ' + Math.min(n, MAX_SCENE_LANTERNS) + '개의 연등이 떠 있어요'
+    : '아직 띄운 연등이 없어요 · 첫 연등을 띄워 보세요';
+}
+function ensureSceneBuilt(){
+  if (sceneBuilt) return;
+  sceneBuilt = true;
+  var layer = $('#lanternLayer');
+  layer.textContent = '';
+  var recs = lanternRecords().slice(-MAX_SCENE_LANTERNS);
+  recs.forEach(function(rec, i){ layer.appendChild(createLanternEl(rec, i * 220)); });
+  updatePondCaption();
+}
+function addLanternToScene(rec){
+  var layer = $('#lanternLayer');
+  if (!layer) return;
+  while (layer.children.length >= MAX_SCENE_LANTERNS) layer.removeChild(layer.firstChild);
+  layer.appendChild(createLanternEl(rec, 0));
+  updatePondCaption();
+}
+function removeLanternFromScene(id){
+  var layer = $('#lanternLayer');
+  if (!layer) return;
+  var el = layer.querySelector('[data-id="' + id + '"]');
+  if (!el) return;
+  el.classList.add('leaving');
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 560);
+}
+function fmtWhen(ts){
+  var d = new Date(ts);
+  var hh = String(d.getHours()); if (hh.length < 2) hh = '0' + hh;
+  var mm = String(d.getMinutes()); if (mm.length < 2) mm = '0' + mm;
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hh + ':' + mm;
+}
+function renderLanternList(){
+  var recs = lanternRecords().reverse();
+  var list = $('#lanternList');
+  list.textContent = '';
+  $('#lanternCount').textContent = recs.length ? '· ' + recs.length + '개' : '';
+  $('#lanternEmpty').hidden = recs.length > 0;
+  recs.forEach(function(rec){
+    var cls = LANTERN_COLORS[rec.color] || LANTERN_COLORS.gold;
+    var li = document.createElement('li');
+    li.className = 'lantern-item';
+    var dot = document.createElement('span');
+    dot.className = 'l-dot';
+    dot.style.background = cls.dot;
+    dot.setAttribute('aria-hidden', 'true');
+    var body = document.createElement('div');
+    body.className = 'l-body';
+    var p = document.createElement('p');
+    p.className = 'l-text';
+    p.textContent = rec.text;
+    var meta = document.createElement('p');
+    meta.className = 'l-meta';
+    meta.textContent = (KIND_LABELS[rec.kind] || '소원') + ' · ' + cls.label + ' · ' + fmtWhen(rec.at);
+    body.appendChild(p);
+    body.appendChild(meta);
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'l-del';
+    del.textContent = '내리기';
+    del.setAttribute('aria-label', rec.text + ' 연등 내리기');
+    del.addEventListener('click', function(){ askDeleteLantern(rec); });
+    li.appendChild(dot);
+    li.appendChild(body);
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+function askDeleteLantern(rec){
+  var shortText = rec.text.length > 26 ? rec.text.slice(0, 26) + '…' : rec.text;
+  askConfirm({
+    title: '연등을 내릴까요?',
+    message: '“' + shortText + '”\n이 연등이 이 기기에서 사라집니다.',
+    okLabel: '내리기',
+    cancelLabel: '그만두기'
+  }).then(function(ok){
+    if (!ok) return;
+    store.del('bh_lantern_' + rec.id);
+    removeLanternFromScene(rec.id);
+    renderLanternList();
+    updatePondCaption();
+    announce('연등을 내렸습니다');
+  });
+}
+
+(function initLanternForm(){
+  $$('[data-kind]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lanternKind = btn.dataset.kind;
+      $$('[data-kind]').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    });
+  });
+  $$('[data-color]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lanternColor = btn.dataset.color;
+      $$('[data-color]').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    });
+  });
+  var input = $('#lanternText'), hint = $('#lanternHint');
+  var hintDefault = hint.textContent;
+  input.addEventListener('input', function(){
+    input.classList.remove('invalid');
+    hint.classList.remove('error');
+    hint.textContent = hintDefault;
+  });
+  $('#lanternForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var text = input.value.replace(/\s+/g, ' ').trim();
+    if (!text){
+      input.classList.add('invalid');
+      hint.classList.add('error');
+      hint.textContent = '한 줄을 적어 주세요';
+      input.focus();
+      return;
+    }
+    var id = 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var rec = { id: id, text: text.slice(0, 60), kind: lanternKind, color: lanternColor, at: Date.now() };
+    store.set('bh_lantern_' + id, JSON.stringify(rec));
+    input.value = '';
+    hint.classList.remove('error');
+    hint.textContent = hintDefault;
+    if (sceneBuilt) addLanternToScene(rec);
+    renderLanternList();
+    announce('연등을 띄웠습니다');
+  });
+  renderLanternList();
+})();
+
+/* ───────── 첫 화면 ───────── */
+(function boot(){
+  var t = sget('bh_tab');
+  var allowed = ['breath', 'satti', 'lantern'];
+  if (t && allowed.indexOf(t) >= 0) showTab(t, { persist: false, scroll: false });
+  else showTab('breath', { persist: false, scroll: false });
+})();
+
+window.addEventListener('pagehide', function(){ cancelAnimationFrame(run.raf); });
+
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
