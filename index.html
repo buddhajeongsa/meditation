@@ -176,7 +176,7 @@ ul{padding:0;list-style:none}
 .info-btn:active{transform:translateY(1px)}
 
 /* ── main ── */
-main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom))}
+main{flex:1;min-width:0;padding:6px 16px calc(156px + env(safe-area-inset-bottom))}
 .panel{animation:panelIn .35s ease both}
 @keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .panel-head{text-align:center;margin:8px auto 12px;max-width:620px}
@@ -368,6 +368,18 @@ main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom
 .tab[aria-selected="true"]{color:var(--tab-on);background:var(--tab-on-bg)}
 .tab:active{transform:scale(.98)}
 
+/* ── 배경음악 미니 버튼 ── */
+.music-fab{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:39;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 11px;border-radius:999px;border:1px solid var(--card-line);background:var(--chip-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:600 13px/1 var(--sans);white-space:nowrap;box-shadow:var(--shadow);cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .1s}
+.music-fab .mf-ico{font-size:13px;line-height:1;letter-spacing:0;color:var(--gold)}
+.music-fab[aria-pressed="true"]{border-color:var(--gold);background:var(--card);color:var(--gold-ink)}
+.music-fab:active{transform:scale(.97)}
+@media (hover:hover){
+  .music-fab:hover{border-color:var(--gold)}
+}
+@media (min-width:900px){
+  .music-fab{right:24px;bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+
 /* ── overlay dialogs ── */
 .overlay{position:fixed;inset:0;z-index:80;background:var(--overlay);display:flex;align-items:flex-end;justify-content:center}
 .dialog{background:var(--card);color:var(--ink);width:100%;max-width:560px;padding:22px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -14px 50px rgba(0,0,0,.32);animation:sheetUp .3s cubic-bezier(.2,.8,.2,1) both}
@@ -394,7 +406,7 @@ main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom
 
 /* ── wide layout ── */
 @media (min-width:900px){
-  main{padding:16px 28px 120px}
+  main{padding:16px 28px 172px}
   .breath-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 44px;align-items:center;min-height:calc(100vh - 240px)}
   .breath-visual{grid-column:1;grid-row:1 / span 3;align-self:center}
   .breath-visual svg{width:min(100%,440px)}
@@ -536,6 +548,10 @@ main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom
             <div class="switch-row" data-switch="phaseBellSwitch">
               <span class="sw-text" id="lblPhaseBell">호흡 전환 소리 <small>목탁</small></span>
               <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lblPhaseBell" id="phaseBellSwitch"><span class="track"><span class="knob"></span></span></button>
+            </div>
+            <div class="switch-row" data-switch="musicSwitch">
+              <span class="sw-text" id="lblMusic">배경음악 <small>달빛 연꽃 · 무한 반복</small></span>
+              <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="lblMusic" id="musicSwitch"><span class="track"><span class="knob"></span></span></button>
             </div>
           </div>
         </div>
@@ -757,6 +773,9 @@ main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom
       </button>
     </div>
   </nav>
+  <button type="button" class="music-fab" id="musicFab" aria-pressed="false" aria-label="배경음악 달빛 연꽃 재생">
+    <span class="mf-ico" aria-hidden="true">♪</span><span class="mf-label">달빛 연꽃</span>
+  </button>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -788,7 +807,7 @@ main{flex:1;min-width:0;padding:6px 16px calc(104px + env(safe-area-inset-bottom
       <section>
         <h3>함께 알아 두실 것</h3>
         <p>이 명상은 의료 행위나 전문 심리 상담을 대체하지 않습니다. 몸과 마음에 걱정되는 증상이 있으면 의료·상담 전문가와 이야기해 주세요.</p>
-        <p>종소리와 목탁 소리는 기기 안에서 직접 합성하며, 종소리 스위치로 언제든 끌 수 있습니다.</p>
+        <p>종소리와 목탁 소리는 기기 안에서 직접 합성하며, 종소리 스위치로 언제든 끌 수 있습니다. 배경음악 「달빛 연꽃」은 이 사이트에 함께 담긴 음원으로, 켤 때에만 불러오며 배경음악 스위치나 미니 버튼으로 언제든 끌 수 있습니다.</p>
       </section>
     </div>
     <button type="button" class="btn primary wide" id="infoClose">닫기</button>
@@ -1262,6 +1281,80 @@ $$('.switch-row').forEach(function(row){
     if (sw && !sw.disabled) sw.click();
   });
 });
+
+/* ───────── 배경음악 「달빛 연꽃」 — 기본 정지 · 무한 반복 · 스위치와 미니 버튼 동기화 ───────── */
+var bgm = { el: null, on: false, fade: 0, VOL: 0.45 };
+function bgmEl(){
+  if (!bgm.el){
+    try {
+      var a = new Audio('moonlight-lotus.mp3');
+      a.loop = true;
+      a.preload = 'none';
+      a.volume = bgm.VOL;
+      a.addEventListener('pause', function(){
+        if (bgm.on){ bgm.on = false; bgmUI(); }
+      });
+      a.addEventListener('error', function(){
+        bgm.on = false; bgmUI();
+      });
+      bgm.el = a;
+    } catch(e){ bgm.el = null; }
+  }
+  return bgm.el;
+}
+function bgmUI(){
+  var sw = $('#musicSwitch'), fab = $('#musicFab');
+  if (sw) sw.setAttribute('aria-checked', bgm.on ? 'true' : 'false');
+  if (fab){
+    fab.setAttribute('aria-pressed', bgm.on ? 'true' : 'false');
+    fab.setAttribute('aria-label', bgm.on ? '배경음악 달빛 연꽃 일시정지' : '배경음악 달빛 연꽃 재생');
+    var ico = fab.querySelector('.mf-ico'), lab = fab.querySelector('.mf-label');
+    if (ico) ico.textContent = bgm.on ? '❚❚' : '♪';
+    if (lab) lab.textContent = bgm.on ? '달빛 연꽃 재생 중' : '달빛 연꽃';
+  }
+}
+function bgmFade(to, done){
+  clearInterval(bgm.fade);
+  bgm.fade = 0;
+  var el = bgm.el;
+  if (!el){ if (done) done(); return; }
+  var from = el.volume, steps = 24, i = 0;
+  bgm.fade = setInterval(function(){
+    i++;
+    try { el.volume = Math.max(0, Math.min(1, from + (to - from) * (i / steps))); } catch(e){}
+    if (i >= steps){ clearInterval(bgm.fade); bgm.fade = 0; if (done) done(); }
+  }, 40);
+}
+function bgmSet(on){
+  var el = bgmEl();
+  if (!el){ bgm.on = false; bgmUI(); return; }
+  if (on === bgm.on){ bgmUI(); return; }
+  if (on){
+    clearInterval(bgm.fade); bgm.fade = 0;
+    try { el.volume = 0; } catch(e){}
+    bgm.on = true;
+    bgmUI();
+    announce('배경음악 달빛 연꽃을 켰습니다');
+    var p = null;
+    try { p = el.play(); } catch(e){}
+    if (p && p.then){
+      p.then(function(){ if (bgm.on) bgmFade(bgm.VOL); }).catch(function(){ bgm.on = false; bgmUI(); });
+    } else {
+      bgmFade(bgm.VOL);
+    }
+  } else {
+    bgm.on = false;
+    bgmUI();
+    announce('배경음악을 껐습니다');
+    bgmFade(0, function(){ try { el.pause(); } catch(e){} });
+  }
+}
+(function initBgmLotus(){
+  var sw = $('#musicSwitch'), fab = $('#musicFab');
+  if (sw) sw.addEventListener('click', function(){ bgmSet(!bgm.on); });
+  if (fab) fab.addEventListener('click', function(){ bgmSet(!bgm.on); });
+  bgmUI();
+})();
 
 (function initBreath(){
   var r = sget('bh_rhythm'); if (r && RHYTHMS[r]) sel.rhythm = r;

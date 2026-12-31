@@ -1,4 +1,4 @@
-const CACHE = "buddha-jeongsa-meditation-v2";
+const CACHE = "buddha-jeongsa-meditation-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -13,11 +13,16 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  // 배경음악(3.8MB)은 프리캐시에 넣지 않습니다. 범위 요청(Range)으로 스트리밍되는 음원과
+  // 부분 응답(206)은 서비스워커 캐시에 담을 수 없으므로 브라우저 기본 네트워크 처리에 맡깁니다.
+  if (e.request.headers.has("range")) return;
+  if (url.origin === self.location.origin && url.pathname.endsWith("/moonlight-lotus.mp3")) return;
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res && res.status === 200 && res.type === "basic") {
         const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
       }
       return res;
     }).catch(() => caches.match("./index.html")))
